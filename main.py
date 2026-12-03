@@ -1,23 +1,5 @@
 import csv
 
-
-# teksnaoiwtnaionet
-#pgipnewiognag
-
-opppmpmpna
-pwfn
-mpnpninonon
-^niononpç
-nipn
-
-# test test g
-wlap[fk[awf[oaj
-[wfg
-aojgoaj]]]]
-[oajow[faopinwf]]
-
-[kwpnapn
- anoogpnagef]
 def  load_data(filename):
 
     # initial data list
