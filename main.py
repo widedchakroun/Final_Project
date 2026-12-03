@@ -4,11 +4,14 @@ import csv
 # teksnaoiwtnaionet
 #pgipnewiognag
 
-opppmpm
+opppmpmpna
+pwfn
 mpnpninonon
 ^niononpç
 nipn
 
+# test test test wided sucksfopinaf
+[oajow[faopinwf]]
 def  load_data(filename):
 
     # initial data list
