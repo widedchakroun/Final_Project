@@ -1,5 +1,9 @@
 import csv
 
+
+# teksnaoiwtnaionet
+#pgipnewiognag
+
 def  load_data(filename):
 
     # initial data list
