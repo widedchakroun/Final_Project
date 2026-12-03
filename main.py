@@ -15,6 +15,9 @@ wlap[fk[awf[oaj
 [wfg
 aojgoaj]]]]
 [oajow[faopinwf]]
+
+[kwpnapn
+ anoogpnagef]
 def  load_data(filename):
 
     # initial data list
