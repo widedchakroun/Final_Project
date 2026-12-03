@@ -1,11 +1,11 @@
+
 def load_data():
  """Load the input data."""
  pass
 def process_data(data):
  """Clean and process the data."""
  pass
-def model_data(data):
- """Apply linear and polynomial regression."""
+def model_data():
  pass
 def plot_data(data):
  """Generate the required visualizations."""
@@ -19,4 +19,4 @@ def main():
  modeled = model_data(processed)
  plot_data(modeled)
  save_results(modeled)
-main(
+main()
