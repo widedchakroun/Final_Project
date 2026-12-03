@@ -4,6 +4,11 @@ import csv
 # teksnaoiwtnaionet
 #pgipnewiognag
 
+opppmpm
+mpnpninonon
+^niononpç
+nipn
+
 def  load_data(filename):
 
     # initial data list
