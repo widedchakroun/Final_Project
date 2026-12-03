@@ -1,7 +1,11 @@
 import csv
+import numpy as np
+import seaborn as sns #put at the top of your script
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
 
 def  load_data(filename):
-
     # initial data list
     raw_data = []
 
@@ -85,12 +89,51 @@ age_set,bmi_set = process_data(data)
 print(age_set)
 print(bmi_set)
 
-
-
-
-
 # def model_data():
+def model_data(age_set,bmi_set):
+   poly = PolynomialFeatures(degree=2, include_bias=False)
+   X_poly = poly.fit_transform(X) # X becomes [X, X2]
+   #Fit the linear regression model on the transformed features
+   model = LinearRegression()
+   model.fit(X_poly, y)
+   # Predict using the training data
+   y_pred = model.predict(X_poly)
+   # Predict a new value (e.g., X = 11)
+   new_X = np.array([[11]])
+   new_X_poly = poly.transform(new_X)
+   new_prediction = model.predict(new_X_poly)
+   print(f"Prediction for X=11: {new_prediction[0]:.2f}")
+
+
+r2 = model.score(X_poly, y)
+print("R-squared:", r2)
+
+
 #  pass
+def plot_data(data):
+   plt.figure()
+       plt.scatter(x, y, label=f"{selected_2} vs {selected_1}")
+       plt.title(f"{selected_2} against {selected_1}")
+       plt.xlabel(f"{selected_1}")
+       plt.ylabel(f"{selected_2}")
+       plt.legend()
+
+
+   plt.figure()
+       plt.plot(x, y, label=f"{selected_2} vs {selected_1}")
+       plt.title(f"{selected_2} against {selected_1}")
+       plt.xlabel(f"{selected_1}")
+       plt.ylabel(f"{selected_2}")
+       plt.legend()
+
+
+   plt.figure()
+       sns.kdeplot(x, y, label=f"{selected_2} vs {selected_1}")
+       plt.title(f"{selected_2} against {selected_1}")
+       plt.xlabel(f"{selected_1}")
+       plt.ylabel(f"{selected_2}")
+       plt.legend()
+
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
