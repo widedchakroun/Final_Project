@@ -91,19 +91,24 @@ print(bmi_set)
 
 # def model_data():
 def model_data(X, y):
+    #Reshaping data to polynomial model
     X_2d = np.asarray(X).reshape(-1, 1)
     poly = PolynomialFeatures(degree=2, include_bias=False)
     X_poly = poly.fit_transform(X_2d)
-
     model = LinearRegression()
     model.fit(X_poly, y)
-#make predictions
+    #make predictions
     new_X = np.array([[11]])
     new_X_poly = poly.transform(new_X)
     new_prediction = model.predict(new_X_poly)
-    r2 = model.score(X_poly, y)
-
-    return f"Prediction for X=11: {new_prediction[0]:.2f}\nr2 = {r2:.4f}"
+    #polynomial r2 value
+    r2 = model.score
+    poly_r2 = model.score(X_poly, y)
+    #reshaping to linear model and finding linear r2 value
+    linear_model = LinearRegression()
+    linear_model.fit(X_2d, y)
+    linear_r2 = linear_model.score(X_2d, y)
+    return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
 
 
 def plot_data(X, y):
@@ -139,9 +144,6 @@ def plot_data(X, y):
         plt.ylabel("BMI")
         plt.title("Linear regression: BMI against age")
         plt.legend()
-        plt.show()
-
-
         plt.show()
 
 
