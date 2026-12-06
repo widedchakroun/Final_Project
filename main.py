@@ -146,6 +146,53 @@ def plot_data(X, y):
         plt.show()
 
 
+"""Polynomial graph"""
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+
+# y = b0 + b1*x + b2*x**2
+
+def fit_poly_bmi (age_set, bmi_set, degree=2):
+    #polynomial regression curve 2nd degree, age vs bmi
+    X = np.array(age_set, dtype=float).reshape(-1,1)
+    y = np.array(bmi_set, dtype=float)
+
+    #polynomial features...
+    poly = PolynomialFeatures(degree=2, include_bias=False)
+    X_poly = poly.fit_transform(X)          #X becomes [X, X**2]
+
+    #fit linear regression on transformed features
+    model = LinearRegression()
+    model.fit(X_poly, y)
+
+    #predictions using training data
+    y_pred = model.predict(X_poly)
+
+    X_smooth = np.linspace(X.min(), X.max(), 200).reshape(-1, 1)
+    y_smooth = model.predict(poly.transform(X_smooth))
+
+    return X_smooth.flatten(), y_smooth, y_pred, model
+
+def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
+    plt.figure(figsize=(8,5))
+    plt.scatter(age_set, bmi_set, color="royalblue", alpha=0.3, label="Actual Data")
+    plt.plot(x_smooth, y_smooth, color="crimson", linewidth=2.5, label="Polynomial Regression (Degree 2)")
+    plt.title("Polynomial Regression (Degree 2): BMI vs Age")
+    plt.xlabel("Age (years)")
+    plt.ylabel("BMI (kg/m^2)")
+    plt.grid(True, linestyle="--", alpha=0.5)
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
+plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
+
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
