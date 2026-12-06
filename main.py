@@ -118,16 +118,16 @@ def plot_data(X, y):
         plt.figure()
         plt.scatter(X_arr, y_arr, label="Age vs BMI")
         plt.title("Scatter plot: BMI against Age")
-        plt.xlabel("Age")
-        plt.ylabel("BMI")
+        plt.xlabel("Age (years)")
+        plt.ylabel("BMI (kg/m²)")
         plt.legend()
 
         # 2. KDE plot
         plt.figure(figsize=(8, 5))
         sns.kdeplot(x=np.asarray(bmi_set), fill=True, clip=(0, 100))
-        plt.title("BMI Density Curve")
-        plt.xlabel("BMI")
-        plt.ylabel("Density")
+        plt.title("BMI Density Curve (1D KDE)")
+        plt.xlabel("BMI (kg/m²)")
+        plt.ylabel("Probability Density")
         plt.show()
 
         # 3. Linear regression line
@@ -139,8 +139,8 @@ def plot_data(X, y):
         y_pred = model.predict(X)
         plt.scatter(X_arr, y_arr, alpha=0.2, s=10, label="Data Points")
         plt.plot(X_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
-        plt.xlabel("Age")
-        plt.ylabel("BMI")
+        plt.xlabel("Age (years)")
+        plt.ylabel("BMI (kg/m²)")
         plt.title("Linear regression: BMI against age")
         plt.legend()
         plt.show()
