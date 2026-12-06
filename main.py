@@ -126,7 +126,7 @@ def plot_data(X, y):
         plt.figure(figsize=(8, 5))
         sns.kdeplot(x=np.asarray(bmi_set), fill=True, clip=(0, 100))
         plt.title("BMI Density Curve (1D KDE)")
-        plt.xlabel("BMI (kg/m²)")
+        plt.xlabel("BMI (kg/m²) ")
         plt.ylabel("Probability Density")
         plt.show()
 
