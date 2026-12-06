@@ -146,14 +146,6 @@ def plot_data(X, y):
         plt.show()
 
 
-"""Polynomial graph"""
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.preprocessing import PolynomialFeatures
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import r2_score
-
 
 # y = b0 + b1*x + b2*x**2
 
@@ -190,8 +182,6 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.tight_layout()
     plt.show()
 
-x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
-plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
@@ -199,10 +189,16 @@ plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 # def save_results(data):
 #  """Save the results to a CSV file."""
 #  pass
-# def main():
-#  data = load_data()
-#  processed = process_data(data)
-#  modeled = model_data(processed)
-#  plot_data(modeled)
-#  save_results(modeled)
-# main()
+def main():
+    age_set, bmi_set = process_data(data)
+    modeled = model_data(age_set, bmi_set)
+    print(modeled)
+    plot_data(age_set, bmi_set)
+    plt.show()
+
+    x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
+    plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
+
+
+
+main()
