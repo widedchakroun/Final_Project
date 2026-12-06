@@ -1,7 +1,12 @@
 import csv
+import seaborn as sns
+import numpy as np #put at the top of your script
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
 
 def  load_data(filename):
-
     # initial data list
     raw_data = []
 
@@ -60,7 +65,7 @@ def process_data(raw_data):
             age_check = True
 
 
-        if valid_data == True and duplicate == False and age_check == True:
+        if valid_data == True and age_check == True:
             cleaned_data.append(raw_data[i])
             gender,age,hypertension,heart_disease,smoking_history,bmi,hba1c_level,blood_glucose_level,diabetes = raw_data[i]
 
@@ -79,18 +84,68 @@ def process_data(raw_data):
 
         else:
             continue
-
     return age_set,bmi_set
 age_set,bmi_set = process_data(data)
 print(age_set)
 print(bmi_set)
 
-
-
-
-
 # def model_data():
-#  pass
+def model_data(X, y):
+    #Reshaping data to polynomial model
+    X_2d = np.asarray(X).reshape(-1, 1)
+    poly = PolynomialFeatures(degree=2, include_bias=False)
+    X_poly = poly.fit_transform(X_2d)
+    model = LinearRegression()
+    model.fit(X_poly, y)
+    #make predictions
+    new_X = np.array([[11]])
+    new_X_poly = poly.transform(new_X)
+    new_prediction = model.predict(new_X_poly)
+    #polynomial r2 value
+    poly_r2 = model.score(X_poly, y)
+    #reshaping to linear model and finding linear r2 value
+    linear_model = LinearRegression()
+    linear_model.fit(X_2d, y)
+    linear_r2 = linear_model.score(X_2d, y)
+    return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
+
+
+def plot_data(X, y):
+        X_arr = np.asarray(X)
+        y_arr = np.asarray(y)
+
+        # 1. Scatter plot
+        plt.figure()
+        plt.scatter(X_arr, y_arr, label="Age vs BMI")
+        plt.title("Scatter plot: BMI against Age")
+        plt.xlabel("Age (years)")
+        plt.ylabel("BMI (kg/m²)")
+        plt.legend()
+
+        # 2. KDE plot
+        plt.figure(figsize=(8, 5))
+        sns.kdeplot(x=np.asarray(bmi_set), fill=True, clip=(0, 100))
+        plt.title("BMI Density Curve (1D KDE)")
+        plt.xlabel("BMI (kg/m²) ")
+        plt.ylabel("Probability Density")
+        plt.show()
+
+        # 3. Linear regression line
+        X = X_arr.reshape(-1, 1)
+
+        model = LinearRegression()
+        model.fit(X, y_arr)
+
+        y_pred = model.predict(X)
+        plt.scatter(X_arr, y_arr, alpha=0.2, s=10, label="Data Points")
+        plt.plot(X_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
+        plt.xlabel("Age (years)")
+        plt.ylabel("BMI (kg/m²)")
+        plt.title("Linear regression: BMI against age")
+        plt.legend()
+        plt.show()
+
+
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
