@@ -102,7 +102,6 @@ def model_data(X, y):
     new_X_poly = poly.transform(new_X)
     new_prediction = model.predict(new_X_poly)
     #polynomial r2 value
-    r2 = model.score
     poly_r2 = model.score(X_poly, y)
     #reshaping to linear model and finding linear r2 value
     linear_model = LinearRegression()
