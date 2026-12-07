@@ -61,7 +61,7 @@ def process_data(raw_data):
 
         age_check = False
         age = float(raw_data[i][1])
-        if age < 100 and age >= 0:
+        if age <= 100 and age >= 0:
             age_check = True
 
 
