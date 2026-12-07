@@ -97,17 +97,21 @@ def model_data(X, y):
     X_poly = poly.fit_transform(X_2d)
     model = LinearRegression()
     model.fit(X_poly, y)
-    #make predictions
+    #make predictions for polynomial model for BMI value at x=11
     new_X = np.array([[11]])
     new_X_poly = poly.transform(new_X)
-    new_prediction = model.predict(new_X_poly)
+    poly_prediction = model.predict(new_X_poly)
     #polynomial r2 value
     poly_r2 = model.score(X_poly, y)
-    #reshaping to linear model and finding linear r2 value
+    #reshaping to linear model
     linear_model = LinearRegression()
     linear_model.fit(X_2d, y)
+    # Making prediction for BMI at X=11 using linear model
+    linear_prediction = linear_model.predict(new_X)
+    #finding linear r2 value
     linear_r2 = linear_model.score(X_2d, y)
-    return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
+
+    return f"Polynomial r2 = {poly_r2:.4f}\nPrediction for X=11: {poly_prediction[0]:.2f}\nLinear r2 = {linear_r2:.4f}\nPrediction for X=11: {linear_prediction[0]:.2f}"
 
 
 def plot_data(X, y):
@@ -117,6 +121,7 @@ def plot_data(X, y):
         # 1. Scatter plot
         plt.figure()
         plt.scatter(X_arr, y_arr, label="Age vs BMI")
+        # Add graph title and axis title
         plt.title("Scatter plot: BMI against Age")
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
@@ -124,7 +129,9 @@ def plot_data(X, y):
 
         # 2. KDE plot
         plt.figure(figsize=(8, 5))
+        #use seaborn to examine concentration of values for the KDE plot graph
         sns.kdeplot(x=np.asarray(bmi_set), fill=True, clip=(0, 100))
+        # Add graph title and axis title
         plt.title("BMI Density Curve (1D KDE)")
         plt.xlabel("BMI (kg/m²) ")
         plt.ylabel("Probability Density")
@@ -135,10 +142,12 @@ def plot_data(X, y):
 
         model = LinearRegression()
         model.fit(X, y_arr)
-
+        #added linear predictions
         y_pred = model.predict(X)
         plt.scatter(X_arr, y_arr, alpha=0.2, s=10, label="Data Points")
+        #Add labels and plot  parameters
         plt.plot(X_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
+        #Add graph title and axis title
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
         plt.title("Linear regression: BMI against age")
@@ -146,16 +155,3 @@ def plot_data(X, y):
         plt.show()
 
 
-# def plot_data(data):
-#  """Generate the required visualizations."""
-#  pass
-# def save_results(data):
-#  """Save the results to a CSV file."""
-#  pass
-# def main():
-#  data = load_data()
-#  processed = process_data(data)
-#  modeled = model_data(processed)
-#  plot_data(modeled)
-#  save_results(modeled)
-# main()
