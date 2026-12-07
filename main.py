@@ -27,13 +27,12 @@ def  load_data(filename):
     #     print("data set contains less then 10,000 observations. ")
 # test
 
-data=load_data("diabetes_prediction_dataset.csv")
-print(data)
+
 
 
 def process_data(raw_data):
+
     cleaned_data = []
-    duplicates = []
     age_set = []
     bmi_set = []
 
@@ -48,7 +47,8 @@ def process_data(raw_data):
             else:
                 # strip data
                 raw_data[i][j] = raw_data[i][j].strip()
-
+        if valid_data == False:
+            continue
 
 
 
@@ -57,13 +57,17 @@ def process_data(raw_data):
         if age <= 100 and age >= 0:
             age_check = True
 
+        bmi_check = True
+        bmi = float(raw_data[i][5])
 
-        if valid_data == True and age_check == True:
+        if bmi <= 0:
+            bmi_check = False
+
+        if valid_data == True and age_check == True and bmi_check == True:
             cleaned_data.append(raw_data[i])
             gender,age,hypertension,heart_disease,smoking_history,bmi,hba1c_level,blood_glucose_level,diabetes = raw_data[i]
 
-            # retrieve specfic values
-
+        # retrieve specfic values
             # age list
             age = float(age)
             age_set.append(age)
@@ -74,42 +78,36 @@ def process_data(raw_data):
             bmi_set.append(bmi)
 
 
-
         else:
             continue
     return age_set,bmi_set
-age_set,bmi_set = process_data(data)
-print(age_set)
-print(bmi_set)
-
-# def model_data():
-def model_data(X, y):
+def model_data(x, y):
     #Reshaping data to polynomial model
-    X_2d = np.asarray(X).reshape(-1, 1)
+    x_2d = np.asarray(x).reshape(-1, 1)
     poly = PolynomialFeatures(degree=2, include_bias=False)
-    X_poly = poly.fit_transform(X_2d)
+    x_poly = poly.fit_transform(x_2d)
     model = LinearRegression()
-    model.fit(X_poly, y)
+    model.fit(x_poly, y)
     #make predictions
-    new_X = np.array([[11]])
-    new_X_poly = poly.transform(new_X)
-    new_prediction = model.predict(new_X_poly)
+    new_x = np.array([[11]])
+    new_x_poly = poly.transform(new_x)
+    new_prediction = model.predict(new_x_poly)
     #polynomial r2 value
-    poly_r2 = model.score(X_poly, y)
+    poly_r2 = model.score(x_poly, y)
     #reshaping to linear model and finding linear r2 value
     linear_model = LinearRegression()
-    linear_model.fit(X_2d, y)
-    linear_r2 = linear_model.score(X_2d, y)
+    linear_model.fit(x_2d, y)
+    linear_r2 = linear_model.score(x_2d, y)
     return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
 
 
 def plot_data(X, y):
-        X_arr = np.asarray(X)
+        x_arr = np.asarray(X)
         y_arr = np.asarray(y)
 
         # 1. Scatter plot
         plt.figure()
-        plt.scatter(X_arr, y_arr, label="Age vs BMI")
+        plt.scatter(x_arr, y_arr, label="Age vs BMI")
         plt.title("Scatter plot: BMI against Age")
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
@@ -117,28 +115,26 @@ def plot_data(X, y):
 
         # 2. KDE plot
         plt.figure(figsize=(8, 5))
-        sns.kdeplot(x=np.asarray(bmi_set), fill=True, clip=(0, 100))
+        sns.kdeplot(x=y_arr, fill=True, clip=(0, 100))
         plt.title("BMI Density Curve (1D KDE)")
         plt.xlabel("BMI (kg/m²) ")
         plt.ylabel("Probability Density")
         plt.show()
 
         # 3. Linear regression line
-        X = X_arr.reshape(-1, 1)
+        X = x_arr.reshape(-1, 1)
 
         model = LinearRegression()
         model.fit(X, y_arr)
 
         y_pred = model.predict(X)
-        plt.scatter(X_arr, y_arr, alpha=0.2, s=10, label="Data Points")
-        plt.plot(X_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
+        plt.scatter(x_arr, y_arr, alpha=0.2, s=10, label="Data Points")
+        plt.plot(x_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
         plt.title("Linear regression: BMI against age")
         plt.legend()
         plt.show()
-
-
 
 # y = b0 + b1*x + b2*x**2
 
@@ -198,6 +194,8 @@ def save_results(age_set,bmi_set,y_pred,filename):
 
 
 def main():
+
+    data = load_data("diabetes_prediction_dataset.csv")
     age_set, bmi_set = process_data(data)
     modeled = model_data(age_set, bmi_set)
     print(modeled)
