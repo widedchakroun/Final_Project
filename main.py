@@ -174,14 +174,23 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.figure(figsize=(8,5))
     plt.scatter(age_set, bmi_set, color="royalblue", alpha=0.3, label="Actual Data")
     plt.plot(x_smooth, y_smooth, color="crimson", linewidth=2.5, label="Polynomial Regression (Degree 2)")
-    plt.title("Polynomial Regression (Degree 2): BMI vs Age")
-    plt.xlabel("Age (years)")
-    plt.ylabel("BMI (kg/m^2)")
+    plt.title("Polynomial Regression: BMI vs Age")
+    plt.xlabel("Age")
+    plt.ylabel("BMI")
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.legend()
     plt.tight_layout()
     plt.show()
 
+def save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="bmi_regression_results.csv"):
+    with open(filename, "w", encoding="utf-8") as file:
+        #header
+        file.write("age,actual_bmi,linear_predicted_bmi,poly_degree2_predicted_bmi\n")
+        
+        for age, bmi, lin_pred, poly_pred in zip(age_set, bmi_set, y_lin_pred, y_poly_pred):
+            file.write(f"{age:.2f},{bmi:.2f},{lin_pred:.4f},{poly_pred:.4f}\n")
+
+    print(f"Results successfully saved to {filename}")
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
