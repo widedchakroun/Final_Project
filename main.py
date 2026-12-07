@@ -22,12 +22,14 @@ def  load_data(filename):
     except FileNotFoundError:
         print("File not found")
         return raw_data
-
+    # is this needed?
+    # except IndexError:
+    #     print("data set contains less then 10,000 observations. ")
 # test
 
 data=load_data("diabetes_prediction_dataset.csv")
 print(data)
-#
+
 
 def process_data(raw_data):
     cleaned_data = []
@@ -36,7 +38,7 @@ def process_data(raw_data):
     bmi_set = []
 
    # for i in range(len(raw_data)):
-    for i in range(1,10000):
+    for i in range(0,10000):
         valid_data = True
         for j in range(len(raw_data[i])):
             if raw_data[i][j] == "":
@@ -49,15 +51,6 @@ def process_data(raw_data):
 
 
 
-
-        # duplication check
-        # duplicate = False
-        #
-        # for k in range(len(cleaned_data)):
-        #     if raw_data[i] == cleaned_data[k]:
-        #         print("duplicate found")
-        #         duplicate = True
-        #         break
 
         age_check = False
         age = float(raw_data[i][1])
@@ -186,15 +179,23 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
-def save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="bmi_regression_results.csv"):
+
+def save_results(age_set,bmi_set,y_pred,filename):
+
+
     with open(filename, "w") as file:
-        # header
-        file.write("age,actual_bmi,linear_predicted_bmi,poly_degree2_predicted_bmi\n")
 
-        for age, bmi, lin_pred, poly_pred in zip(age_set, bmi_set, y_lin_pred, y_poly_pred):
-            file.write(f"{age:.2f},{bmi:.2f},{lin_pred:.4f},{poly_pred:.4f}\n")
+        # write CSV headers
+        file.write("Age, BMI, Predicted BMI\n")
 
-    print(f"Results successfully saved to {filename}")
+        # write observations
+
+        for i in range(len(age_set)):
+            file.write(f"{age_set[i]}, {bmi_set[i]}, {y_pred[i]}\n")
+
+        print(f"Results successfully saved to {filename}")
+
+
 
 def main():
     age_set, bmi_set = process_data(data)
@@ -206,5 +207,6 @@ def main():
     x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
     plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
+    save_results(age_set, bmi_set, y_pred, "Results.csv")
 
 main()
