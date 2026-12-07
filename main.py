@@ -189,6 +189,9 @@ plot_data(age_set, bmi_set)
 x_smooth, y_smooth, y_pred, poly_model = fit_poly_bmi(age_set, bmi_set, degree=2)
 plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
+
+### test
+
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
