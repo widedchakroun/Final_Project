@@ -145,6 +145,7 @@ def plot_data(X, y):
         plt.legend()
         plt.show()
 
+
 # y = b0 + b1*x + b2*x**2
 
 def fit_poly_bmi (age_set, bmi_set, degree=2):
@@ -182,6 +183,11 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.legend()
     plt.tight_layout()
     plt.show()
+
+plot_data(age_set, bmi_set)
+
+x_smooth, y_smooth, y_pred, poly_model = fit_poly_bmi(age_set, bmi_set, degree=2)
+plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
