@@ -186,9 +186,16 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
 # def plot_data(data):
 #  """Generate the required visualizations."""
 #  pass
-# def save_results(data):
-#  """Save the results to a CSV file."""
-#  pass
+def save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="bmi_regression_results.csv"):
+    with open(filename, "w") as file:
+        # header
+        file.write("age,actual_bmi,linear_predicted_bmi,poly_degree2_predicted_bmi\n")
+
+        for age, bmi, lin_pred, poly_pred in zip(age_set, bmi_set, y_lin_pred, y_poly_pred):
+            file.write(f"{age:.2f},{bmi:.2f},{lin_pred:.4f},{poly_pred:.4f}\n")
+
+    print(f"Results successfully saved to {filename}")
+
 def main():
     age_set, bmi_set = process_data(data)
     modeled = model_data(age_set, bmi_set)
@@ -198,7 +205,6 @@ def main():
 
     x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
     plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
-
 
 
 main()
