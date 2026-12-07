@@ -146,7 +146,7 @@ def plot_data(X, y):
         plt.show()
 
 # y = b0 + b1*x + b2*x**2
-###
+print("Test Check")
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
