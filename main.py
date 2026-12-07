@@ -107,7 +107,11 @@ def model_data(x, y):
     linear_model = LinearRegression()
     linear_model.fit(x_2d, y)
     linear_r2 = linear_model.score(x_2d, y)
-    return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
+    y_lin_pred = linear_model.predict(x_2d)
+
+    '''return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}\ny_lin_pred"'''        #not sure if this is needed
+    return y_lin_pred        #need this to save data later
+
 
 
 def plot_data(X, y):
@@ -145,7 +149,6 @@ def plot_data(X, y):
         plt.legend()
         plt.show()
 
-
 # y = b0 + b1*x + b2*x**2
 
 def fit_poly_bmi (age_set, bmi_set, degree=2):
@@ -158,24 +161,21 @@ def fit_poly_bmi (age_set, bmi_set, degree=2):
     X_poly = poly.fit_transform(X)          #X becomes [X, X**2]
 
     #fit linear regression on transformed features
-    model = LinearRegression()
-    model.fit(X_poly, y)
+    poly_model = LinearRegression()
+    poly_model.fit(X_poly, y)
 
     #predictions using training data
-    y_pred = model.predict(X_poly)
+    y_poly_pred = poly_model.predict(X_poly)
 
     X_smooth = np.linspace(X.min(), X.max(), 200).reshape(-1, 1)
-    y_smooth = model.predict(poly.transform(X_smooth))
+    y_smooth = poly_model.predict(poly.transform(X_smooth))
 
-    return X_smooth.flatten(), y_smooth, y_pred, model
+    return X_smooth.flatten(), y_smooth, y_poly_pred, poly_model
 
 def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.figure(figsize=(8,5))
     plt.scatter(age_set, bmi_set, color="royalblue", alpha=0.3, label="Actual Data")
     plt.plot(x_smooth, y_smooth, color="crimson", linewidth=2.5, label="Polynomial Regression (Degree 2)")
-    plt.title("Polynomial Regression (Degree 2): BMI vs Age")
-    plt.xlabel("Age (years)")
-    plt.ylabel("BMI (kg/m^2)")
     plt.title("Polynomial Regression: BMI vs Age")
     plt.xlabel("Age")
     plt.ylabel("BMI")
@@ -186,11 +186,21 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
 
 plot_data(age_set, bmi_set)
 
-x_smooth, y_smooth, y_pred, poly_model = fit_poly_bmi(age_set, bmi_set, degree=2)
+x_smooth, y_smooth, y_poly_pred, poly_model = fit_poly_bmi(age_set, bmi_set, degree=2)
 plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
 
-### test
+"""SAVE TO CSV"""
+
+def save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="results.csv"):            #filename can be changed
+    with open(filename, "w", newline='') as file:
+        file.write("Age,Actual_BMI,Linear_prediction_BMI,Polynomial2_prediction_BMI\n")
+        for age, bmi, lin_p, poly_p in zip(age_set, bmi_set, y_lin_pred, y_poly_pred):
+            file.write(f"{float(age)},{float(bmi):.2f},{float(lin_p):.4f},{float(poly_p):.4f}\n")
+    print(f"Results saved to {filename}")
+
+y_lin_pred = model_data(age_set, bmi_set)
+save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="results.csv")
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
