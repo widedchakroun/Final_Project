@@ -183,7 +183,7 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.show()
 
 def save_results(age_set, bmi_set, y_lin_pred, y_poly_pred, filename="bmi_regression_results.csv"):
-    with open(filename, "w", encoding="utf-8") as file:
+    with open(filename, "w") as file:
         #header
         file.write("age,actual_bmi,linear_predicted_bmi,poly_degree2_predicted_bmi\n")
         
