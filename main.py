@@ -193,7 +193,7 @@ def save_results(age_set,bmi_set,y_pred,filename):
         for i in range(len(age_set)):
             file.write(f"{age_set[i]}, {bmi_set[i]}, {y_pred[i]}\n")
 
-        print(f"Results successfully saved to {filename}")
+        print(f"Results saved")
 
 
 
