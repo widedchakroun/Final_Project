@@ -101,8 +101,8 @@ def model_data(x, y):
     return f"Prediction for X=11: {new_prediction[0]:.2f}\nPolynomial r2 = {poly_r2:.4f}\nLinear r2 = {linear_r2:.4f}"
 
 
-def plot_data(X, y):
-        x_arr = np.asarray(X)
+def plot_data(x, y):
+        x_arr = np.asarray(x)
         y_arr = np.asarray(y)
 
         # 1. Scatter plot
@@ -122,42 +122,41 @@ def plot_data(X, y):
         plt.show()
 
         # 3. Linear regression line
-        X = x_arr.reshape(-1, 1)
+        x = x_arr.reshape(-1, 1)
 
         model = LinearRegression()
-        model.fit(X, y_arr)
-
-        y_pred = model.predict(X)
+        model.fit(x, y_arr)
+        #predicted values if the data followed the linear regression line perfectly
+        y_pred_linear = model.predict(x)
         plt.scatter(x_arr, y_arr, alpha=0.2, s=10, label="Data Points")
-        plt.plot(x_arr, y_pred, color="orange", linewidth=2, label="Regression Line")
+        plt.plot(x_arr, y_pred_linear, color="orange", linewidth=2, label="Regression Line")
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
         plt.title("Linear regression: BMI against age")
         plt.legend()
         plt.show()
-
-# y = b0 + b1*x + b2*x**2
+        return  model, y_pred_linear
 
 def fit_poly_bmi (age_set, bmi_set, degree=2):
-    #polynomial regression curve 2nd degree, age vs bmi
-    X = np.array(age_set, dtype=float).reshape(-1,1)
+    #polynomial regression curve 2nd degree, age vs bmi # y = b0 + b1*x + b2*x**2
+    x = np.array(age_set, dtype=float).reshape(-1, 1)
     y = np.array(bmi_set, dtype=float)
 
     #polynomial features...
     poly = PolynomialFeatures(degree=2, include_bias=False)
-    X_poly = poly.fit_transform(X)          #X becomes [X, X**2]
+    x_poly = poly.fit_transform(x)          #X becomes [X, X**2]
 
     #fit linear regression on transformed features
     model = LinearRegression()
-    model.fit(X_poly, y)
+    model.fit(x_poly, y)
 
     #predictions using training data
-    y_pred = model.predict(X_poly)
+    y_pred_poly = model.predict(x_poly)
 
-    X_smooth = np.linspace(X.min(), X.max(), 200).reshape(-1, 1)
-    y_smooth = model.predict(poly.transform(X_smooth))
+    x_smooth = np.linspace(x.min(), x.max(), 200).reshape(-1, 1)
+    y_smooth = model.predict(poly.transform(x_smooth))
 
-    return X_smooth.flatten(), y_smooth, y_pred, model
+    return x_smooth.flatten(), y_smooth, y_pred_poly, model
 
 def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.figure(figsize=(8,5))
@@ -170,7 +169,6 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.legend()
     plt.tight_layout()
     plt.show()
-
 
 # def plot_data(data):
 #  """Generate the required visualizations."""
