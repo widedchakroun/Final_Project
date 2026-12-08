@@ -19,6 +19,8 @@ def  load_data(filename):
     try:
         with open(filename, 'r') as file:
             reader = csv.reader(file)
+
+            # error handling for if csv file is empty
             try:
 
                 next(reader) # skip header
