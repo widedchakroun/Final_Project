@@ -119,22 +119,21 @@ def plot_data(x, y):
         plt.title("BMI Density Curve (1D KDE)")
         plt.xlabel("BMI (kg/m²) ")
         plt.ylabel("Probability Density")
-        plt.show()
 
         # 3. Linear regression line
         x = x_arr.reshape(-1, 1)
-
         model = LinearRegression()
         model.fit(x, y_arr)
         #predicted values if the data followed the linear regression line perfectly
         y_pred_linear = model.predict(x)
+        plt.figure()
         plt.scatter(x_arr, y_arr, alpha=0.2, s=10, label="Data Points")
         plt.plot(x_arr, y_pred_linear, color="orange", linewidth=2, label="Regression Line")
         plt.xlabel("Age (years)")
         plt.ylabel("BMI (kg/m²)")
         plt.title("Linear regression: BMI against age")
         plt.legend()
-        plt.show()
+
         return  model, y_pred_linear
 
 def fit_poly_bmi (age_set, bmi_set, degree=2):
@@ -160,6 +159,7 @@ def fit_poly_bmi (age_set, bmi_set, degree=2):
 
 def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.figure(figsize=(8,5))
+
     plt.scatter(age_set, bmi_set, color="royalblue", alpha=0.3, label="Actual Data")
     plt.plot(x_smooth, y_smooth, color="crimson", linewidth=2.5, label="Polynomial Regression (Degree 2)")
     plt.title("Polynomial Regression (Degree 2): BMI vs Age")
@@ -168,11 +168,8 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.legend()
     plt.tight_layout()
-    plt.show()
 
-# def plot_data(data):
-#  """Generate the required visualizations."""
-#  pass
+
 
 def save_results(age_set,bmi_set,y_pred,filename):
 
@@ -198,11 +195,11 @@ def main():
     modeled = model_data(age_set, bmi_set)
     print(modeled)
     plot_data(age_set, bmi_set)
-    plt.show()
 
     x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
     plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
     save_results(age_set, bmi_set, y_pred, "Results.csv")
+    plt.show()
 
 main()
