@@ -19,7 +19,15 @@ def  load_data(filename):
     try:
         with open(filename, 'r') as file:
             reader = csv.reader(file)
-            next(reader) # skip header
+
+            # error handling for if csv file is empty
+            try:
+
+                next(reader) # skip header
+            except StopIteration:
+                print("Empty CSV file")
+                return raw_data
+
             for row in reader: # append each row of data into raw_data list
                 raw_data.append(row)
 
@@ -219,6 +227,10 @@ def save_results(age_set,bmi_set,y_pred_poly,y_pred_linear,filename):
 def main():
     # recieve data in list format
     data = load_data("diabetes_prediction_dataset.csv")
+    # Handling for missing file or empty csv file
+    if data == []:
+        return None
+
     # call function to clean dataset and recieve cleaned list of age and bmi
     age_set, bmi_set = process_data(data)
 
