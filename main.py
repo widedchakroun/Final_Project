@@ -1,9 +1,11 @@
 # @agamveer singh sansoe, wided chakroun, helene xia-wong
 # final project
 
+
+# imports
 import csv
 import seaborn as sns
-import numpy as np #put at the top of your script
+import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
@@ -139,6 +141,7 @@ def plot_data(x, y):
         x = x_arr.reshape(-1, 1)
         model = LinearRegression()
         model.fit(x, y_arr)
+
         #predicted values if the data followed the linear regression line perfectly
         y_pred_linear = model.predict(x)
         plt.figure()
@@ -153,10 +156,12 @@ def plot_data(x, y):
 
 def fit_poly_bmi (age_set, bmi_set, degree=2):
     #polynomial regression curve 2nd degree, age vs bmi # y = b0 + b1*x + b2*x**2
+
+    # convert age and BMI lists to numpy arrays
     x = np.array(age_set, dtype=float).reshape(-1, 1)
     y = np.array(bmi_set, dtype=float)
 
-    #polynomial features...
+    #polynomial features
     poly = PolynomialFeatures(degree=2, include_bias=False)
     x_poly = poly.fit_transform(x)          #X becomes [X, X**2]
 
@@ -173,13 +178,21 @@ def fit_poly_bmi (age_set, bmi_set, degree=2):
     return x_smooth.flatten(), y_smooth, y_pred_poly, model
 
 def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
+
+    # set dimensions to 8x5 inches
     plt.figure(figsize=(8,5))
 
+    # scatter plot with orignal age and BMI observations
     plt.scatter(age_set, bmi_set, color="royalblue", alpha=0.3, label="Actual Data")
     plt.plot(x_smooth, y_smooth, color="crimson", linewidth=2.5, label="Polynomial Regression (Degree 2)")
+    # adding title
     plt.title("Polynomial Regression (Degree 2): BMI vs Age")
+
+    # labels
     plt.xlabel("Age (years)")
     plt.ylabel("BMI (kg/m^2)")
+
+    # adjusting grid, legend and spacing
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.legend()
     plt.tight_layout()
@@ -204,12 +217,18 @@ def save_results(age_set,bmi_set,y_pred_poly,y_pred_linear,filename):
 
 
 def main():
-
+    # recieve data in list format
     data = load_data("diabetes_prediction_dataset.csv")
+    # call function to clean dataset and recieve cleaned list of age and bmi
     age_set, bmi_set = process_data(data)
+
+    # regression analysis and display r2 values
     modeled = model_data(age_set, bmi_set)
     print(modeled)
 
+
+    # generate plots (scatter and KDE) and linear regression line
+    # calling function returns model and predicted linear BMI values
     model, y_pred_linear = plot_data(age_set, bmi_set)
 
     # Second degree polynomial regression
