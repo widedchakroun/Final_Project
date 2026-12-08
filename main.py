@@ -1,11 +1,17 @@
+# @agamveer singh sansoe, wided chakroun, helene xia-wong
+# final project
+
+# import libraries
 import csv
 import seaborn as sns
 import numpy as np #put at the top of your script
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import r2_score
 
+
+
+# defining load function with parameter filename
 def  load_data(filename):
     # initial data list
     raw_data = []
@@ -13,33 +19,34 @@ def  load_data(filename):
     try:
         with open(filename, 'r') as file:
             reader = csv.reader(file)
-            next(reader)
-            for row in reader:
+            next(reader) # skip header
+            for row in reader: # append each row of data into raw_data list
                 raw_data.append(row)
 
-        return raw_data
+        return raw_data # return raw data in list
         # error handling
-    except FileNotFoundError:
+    except FileNotFoundError: # error handling for unfound csv file
         print("File not found")
-        return raw_data
-    # is this needed?
-    # except IndexError:
-    #     print("data set contains less then 10,000 observations. ")
-# test
+        return raw_data # return empty list
 
 
 
-
+# define processing data function with parameter raw data
 def process_data(raw_data):
 
+    # intial lists
     cleaned_data = []
     age_set = []
     bmi_set = []
 
-   # for i in range(len(raw_data)):
-    for i in range(0,10000):
+    for i in range(0,10000): # iterating through first 10000 observatioons
+
+        # valid data if blank entries are not found
         valid_data = True
+
+        # iterating through each column of each row
         for j in range(len(raw_data[i])):
+            # if column has an empty string, disregard observation
             if raw_data[i][j] == "":
                 print(f"Blank data found")
                 valid_data = False
@@ -47,24 +54,32 @@ def process_data(raw_data):
             else:
                 # strip data
                 raw_data[i][j] = raw_data[i][j].strip()
+        # continue to next row if row has a blank entry
         if valid_data == False:
             continue
 
 
-
+        # checking if age is between 0 and 100 years old
         age_check = False
+
+        # convert age to float type
         age = float(raw_data[i][1])
         if age <= 100 and age >= 0:
             age_check = True
 
+        # checking whether bmi is a negative value
         bmi_check = True
         bmi = float(raw_data[i][5])
 
         if bmi <= 0:
             bmi_check = False
 
+        # checking for all tests
         if valid_data == True and age_check == True and bmi_check == True:
+
+            # append if data passes all tests
             cleaned_data.append(raw_data[i])
+
             gender,age,hypertension,heart_disease,smoking_history,bmi,hba1c_level,blood_glucose_level,diabetes = raw_data[i]
 
         # retrieve specfic values
@@ -80,7 +95,11 @@ def process_data(raw_data):
 
         else:
             continue
+    # returning cleaned data
     return age_set,bmi_set
+
+
+
 def model_data(x, y):
     #Reshaping data to polynomial model
     x_2d = np.asarray(x).reshape(-1, 1)
@@ -170,22 +189,18 @@ def plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2):
     plt.tight_layout()
     plt.show()
 
-# def plot_data(data):
-#  """Generate the required visualizations."""
-#  pass
-
-def save_results(age_set,bmi_set,y_pred,filename):
+def save_results(age_set,bmi_set,filename,y_pred_poly,y_pred_linear):
 
 
     with open(filename, "w") as file:
 
         # write CSV headers
-        file.write("Age, BMI, Predicted BMI\n")
+        file.write("Age, BMI, Polynomial Predicted BMI, Linear Predicted BMI\n")
 
         # write observations
 
         for i in range(len(age_set)):
-            file.write(f"{age_set[i]}, {bmi_set[i]}, {y_pred[i]}\n")
+            file.write(f"{age_set[i]}, {bmi_set[i]}, {y_pred_poly[i]}, {y_pred_linear[i]}\n")
 
         print(f"Results saved")
 
@@ -193,16 +208,33 @@ def save_results(age_set,bmi_set,y_pred,filename):
 
 def main():
 
+    # recieve data in list format
     data = load_data("diabetes_prediction_dataset.csv")
+
+    # call function to clean dataset and recieve cleaned list of age and bmi
     age_set, bmi_set = process_data(data)
+
+    # regression analysis and display r2 values
     modeled = model_data(age_set, bmi_set)
     print(modeled)
-    plot_data(age_set, bmi_set)
+
+    # generate plots (scatter and KDE) and linear regression line
+    # calling function returns model and predicted linear BMI values
+    model,y_pred_linear = plot_data(age_set, bmi_set)
+
+    # display plots
     plt.show()
 
-    x_smooth, y_smooth, y_pred, model = fit_poly_bmi(age_set, bmi_set, degree=2)
+    # Second degree polynomial regression
+    # return predicted polynomial BMI values
+    x_smooth, y_smooth, y_pred_poly, model = fit_poly_bmi(age_set, bmi_set, degree=2)
+
+
+    # plot polynomial curve
     plot_poly_curve(age_set, bmi_set, x_smooth, y_smooth, degree=2)
 
-    save_results(age_set, bmi_set, y_pred, "Results.csv")
+    # call function to save graph data and both regression predictions into new CSV file
+    save_results(age_set, bmi_set, "Results.csv",y_pred_poly,y_pred_linear)
+
 
 main()
